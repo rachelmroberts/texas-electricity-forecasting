@@ -1,0 +1,520 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>Texas electricity forecast review</title>
+<style>body{font-family:Arial;max-width:1100px;margin:40px auto;padding:0 20px}
+img{max-width:100%}table{border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border:1px solid #ddd}pre{white-space:pre-wrap}</style>
+</head><body><h1>Texas electricity forecasting: provisional results</h1>
+<p>Research question: Does recorded data center tax-certification activity improve five-year forecasts
+of Texas retail electricity consumption beyond seasonality, weather, and employment?</p>
+<p>Training: 2001 Q1-2021 Q2. Holdout: 2021 Q3-2026 Q2.
+Final forecast: 2026 Q3-2031 Q2. Selection by recent holdout RMSE: Weather employment certifications SARIMAX.
+Earlier training-validation winner: SARIMA with drift.
+The holdout informs model selection and is not an independent final test.</p>
+<h2>Observed consumption and transformations</h2>
+<img src="quarterly_consumption.png"><img src="log_quarterly_consumption.png">
+<img src="seasonal_difference.png">
+<h2>Training-only validation ranking</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Pooled RMSE (MWh)</th>
+    </tr>
+    <tr>
+      <th>model</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>SARIMA with drift</th>
+      <td>3.174272e+06</td>
+    </tr>
+    <tr>
+      <th>Weather employment SARIMAX</th>
+      <td>3.676166e+06</td>
+    </tr>
+    <tr>
+      <th>Weather employment certifications SARIMAX</th>
+      <td>5.783978e+06</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Validation by horizon</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>horizon</th>
+      <th>origins</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SARIMA with drift</td>
+      <td>1</td>
+      <td>3</td>
+      <td>1.825000e+06</td>
+      <td>1.961512e+06</td>
+    </tr>
+    <tr>
+      <td>SARIMA with drift</td>
+      <td>4</td>
+      <td>3</td>
+      <td>2.096440e+06</td>
+      <td>2.321434e+06</td>
+    </tr>
+    <tr>
+      <td>SARIMA with drift</td>
+      <td>8</td>
+      <td>3</td>
+      <td>4.104818e+06</td>
+      <td>4.165113e+06</td>
+    </tr>
+    <tr>
+      <td>SARIMA with drift</td>
+      <td>20</td>
+      <td>3</td>
+      <td>2.152649e+06</td>
+      <td>2.862615e+06</td>
+    </tr>
+    <tr>
+      <td>Weather employment SARIMAX</td>
+      <td>1</td>
+      <td>3</td>
+      <td>1.830406e+06</td>
+      <td>2.110856e+06</td>
+    </tr>
+    <tr>
+      <td>Weather employment SARIMAX</td>
+      <td>4</td>
+      <td>3</td>
+      <td>2.552360e+06</td>
+      <td>2.692119e+06</td>
+    </tr>
+    <tr>
+      <td>Weather employment SARIMAX</td>
+      <td>8</td>
+      <td>3</td>
+      <td>4.637495e+06</td>
+      <td>4.683072e+06</td>
+    </tr>
+    <tr>
+      <td>Weather employment SARIMAX</td>
+      <td>20</td>
+      <td>3</td>
+      <td>2.765349e+06</td>
+      <td>3.545409e+06</td>
+    </tr>
+    <tr>
+      <td>Weather employment certifications SARIMAX</td>
+      <td>1</td>
+      <td>3</td>
+      <td>1.778320e+06</td>
+      <td>2.648522e+06</td>
+    </tr>
+    <tr>
+      <td>Weather employment certifications SARIMAX</td>
+      <td>4</td>
+      <td>3</td>
+      <td>3.063880e+06</td>
+      <td>3.353888e+06</td>
+    </tr>
+    <tr>
+      <td>Weather employment certifications SARIMAX</td>
+      <td>8</td>
+      <td>3</td>
+      <td>6.366102e+06</td>
+      <td>6.403610e+06</td>
+    </tr>
+    <tr>
+      <td>Weather employment certifications SARIMAX</td>
+      <td>20</td>
+      <td>3</td>
+      <td>5.710243e+06</td>
+      <td>6.443988e+06</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Holdout performance</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>mean_error_actual_minus_forecast</th>
+      <th>coverage80</th>
+      <th>coverage95</th>
+    </tr>
+    <tr>
+      <th>model</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>SARIMA with drift</th>
+      <td>1.038907e+07</td>
+      <td>1.126608e+07</td>
+      <td>1.038907e+07</td>
+      <td>0.1</td>
+      <td>0.1</td>
+    </tr>
+    <tr>
+      <th>Weather employment SARIMAX</th>
+      <td>9.536547e+06</td>
+      <td>1.053356e+07</td>
+      <td>9.487503e+06</td>
+      <td>0.1</td>
+      <td>0.1</td>
+    </tr>
+    <tr>
+      <th>Weather employment certifications SARIMAX</th>
+      <td>7.013167e+06</td>
+      <td>7.868810e+06</td>
+      <td>6.942611e+06</td>
+      <td>0.1</td>
+      <td>0.2</td>
+    </tr>
+  </tbody>
+</table>
+<img src="holdout_comparison.png"><img src="holdout_intervals.png">
+<h2>Recent rolling one-year forecasting task</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>mean_error</th>
+      <th>observations</th>
+    </tr>
+    <tr>
+      <th>model</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Weather employment certifications SARIMAX</th>
+      <td>3.200576e+06</td>
+      <td>4.065020e+06</td>
+      <td>5.275096e+05</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>Weather employment SARIMAX</th>
+      <td>5.198932e+06</td>
+      <td>6.308412e+06</td>
+      <td>4.976883e+06</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>SARIMA with drift</th>
+      <td>5.485302e+06</td>
+      <td>6.650810e+06</td>
+      <td>4.973950e+06</td>
+      <td>20</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Training residual diagnostics</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>converged</th>
+      <th>AIC</th>
+      <th>BIC</th>
+      <th>LB_p8</th>
+      <th>LB_p12</th>
+      <th>normality_p</th>
+    </tr>
+    <tr>
+      <th>model</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>SARIMA with drift</th>
+      <td>True</td>
+      <td>-324.391368</td>
+      <td>-317.321241</td>
+      <td>0.497167</td>
+      <td>0.747840</td>
+      <td>0.249836</td>
+    </tr>
+    <tr>
+      <th>Weather employment SARIMAX</th>
+      <td>True</td>
+      <td>-390.032095</td>
+      <td>-375.891842</td>
+      <td>0.145365</td>
+      <td>0.204362</td>
+      <td>0.189503</td>
+    </tr>
+    <tr>
+      <th>Weather employment certifications SARIMAX</th>
+      <td>True</td>
+      <td>-390.523329</td>
+      <td>-374.026367</td>
+      <td>0.135942</td>
+      <td>0.258192</td>
+      <td>0.518793</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Final five-year forecast</h2><img src="final_forecast.png">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>mean</th>
+      <th>lower80</th>
+      <th>upper80</th>
+      <th>lower95</th>
+      <th>upper95</th>
+    </tr>
+    <tr>
+      <th>quarter</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2026-07-01</th>
+      <td>1.610480e+08</td>
+      <td>1.573267e+08</td>
+      <td>1.648034e+08</td>
+      <td>1.554051e+08</td>
+      <td>1.668411e+08</td>
+    </tr>
+    <tr>
+      <th>2026-10-01</th>
+      <td>1.317684e+08</td>
+      <td>1.287236e+08</td>
+      <td>1.348410e+08</td>
+      <td>1.271514e+08</td>
+      <td>1.365083e+08</td>
+    </tr>
+    <tr>
+      <th>2027-01-01</th>
+      <td>1.295551e+08</td>
+      <td>1.265614e+08</td>
+      <td>1.325761e+08</td>
+      <td>1.250156e+08</td>
+      <td>1.342153e+08</td>
+    </tr>
+    <tr>
+      <th>2027-04-01</th>
+      <td>1.422784e+08</td>
+      <td>1.389907e+08</td>
+      <td>1.455960e+08</td>
+      <td>1.372931e+08</td>
+      <td>1.473963e+08</td>
+    </tr>
+    <tr>
+      <th>2027-07-01</th>
+      <td>1.780682e+08</td>
+      <td>1.735420e+08</td>
+      <td>1.826399e+08</td>
+      <td>1.712107e+08</td>
+      <td>1.851268e+08</td>
+    </tr>
+    <tr>
+      <th>2027-10-01</th>
+      <td>1.430220e+08</td>
+      <td>1.393866e+08</td>
+      <td>1.466940e+08</td>
+      <td>1.375142e+08</td>
+      <td>1.486914e+08</td>
+    </tr>
+    <tr>
+      <th>2028-01-01</th>
+      <td>1.407704e+08</td>
+      <td>1.371922e+08</td>
+      <td>1.443845e+08</td>
+      <td>1.353492e+08</td>
+      <td>1.463505e+08</td>
+    </tr>
+    <tr>
+      <th>2028-04-01</th>
+      <td>1.526912e+08</td>
+      <td>1.488100e+08</td>
+      <td>1.566113e+08</td>
+      <td>1.468109e+08</td>
+      <td>1.587438e+08</td>
+    </tr>
+    <tr>
+      <th>2028-07-01</th>
+      <td>1.911004e+08</td>
+      <td>1.858386e+08</td>
+      <td>1.964194e+08</td>
+      <td>1.831348e+08</td>
+      <td>1.993194e+08</td>
+    </tr>
+    <tr>
+      <th>2028-10-01</th>
+      <td>1.534893e+08</td>
+      <td>1.492631e+08</td>
+      <td>1.577614e+08</td>
+      <td>1.470914e+08</td>
+      <td>1.600906e+08</td>
+    </tr>
+    <tr>
+      <th>2029-01-01</th>
+      <td>1.510728e+08</td>
+      <td>1.469132e+08</td>
+      <td>1.552777e+08</td>
+      <td>1.447757e+08</td>
+      <td>1.575703e+08</td>
+    </tr>
+    <tr>
+      <th>2029-04-01</th>
+      <td>1.638660e+08</td>
+      <td>1.593542e+08</td>
+      <td>1.684270e+08</td>
+      <td>1.570357e+08</td>
+      <td>1.709137e+08</td>
+    </tr>
+    <tr>
+      <th>2029-07-01</th>
+      <td>2.050862e+08</td>
+      <td>1.990372e+08</td>
+      <td>2.112059e+08</td>
+      <td>1.959354e+08</td>
+      <td>2.145495e+08</td>
+    </tr>
+    <tr>
+      <th>2029-10-01</th>
+      <td>1.647225e+08</td>
+      <td>1.598640e+08</td>
+      <td>1.696378e+08</td>
+      <td>1.573727e+08</td>
+      <td>1.723233e+08</td>
+    </tr>
+    <tr>
+      <th>2030-01-01</th>
+      <td>1.621292e+08</td>
+      <td>1.573472e+08</td>
+      <td>1.669671e+08</td>
+      <td>1.548951e+08</td>
+      <td>1.696103e+08</td>
+    </tr>
+    <tr>
+      <th>2030-04-01</th>
+      <td>1.758588e+08</td>
+      <td>1.706718e+08</td>
+      <td>1.811063e+08</td>
+      <td>1.680120e+08</td>
+      <td>1.839734e+08</td>
+    </tr>
+    <tr>
+      <th>2030-07-01</th>
+      <td>2.200957e+08</td>
+      <td>2.131997e+08</td>
+      <td>2.270773e+08</td>
+      <td>2.096706e+08</td>
+      <td>2.308993e+08</td>
+    </tr>
+    <tr>
+      <th>2030-10-01</th>
+      <td>1.767779e+08</td>
+      <td>1.712391e+08</td>
+      <td>1.823855e+08</td>
+      <td>1.684046e+08</td>
+      <td>1.854553e+08</td>
+    </tr>
+    <tr>
+      <th>2031-01-01</th>
+      <td>1.739948e+08</td>
+      <td>1.685432e+08</td>
+      <td>1.795141e+08</td>
+      <td>1.657534e+08</td>
+      <td>1.825356e+08</td>
+    </tr>
+    <tr>
+      <th>2031-04-01</th>
+      <td>1.887292e+08</td>
+      <td>1.828159e+08</td>
+      <td>1.947158e+08</td>
+      <td>1.797898e+08</td>
+      <td>1.979931e+08</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Certification incremental value</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>validation_RMSE</th>
+      <th>holdout_RMSE</th>
+      <th>holdout_MAE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Weather employment SARIMAX</td>
+      <td>3.676166e+06</td>
+      <td>1.053356e+07</td>
+      <td>9.536547e+06</td>
+    </tr>
+    <tr>
+      <td>Weather employment certifications SARIMAX</td>
+      <td>5.783978e+06</td>
+      <td>7.868810e+06</td>
+      <td>7.013167e+06</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Conditional development scenarios</h2><img src="data_center_scenarios.png">
+<h2>Assumptions and limitations</h2><pre>PROVISIONAL FORECAST REVIEW
+Earlier training-validation winner: SARIMA with drift
+Final selection by recent five-year holdout RMSE: Weather employment certifications SARIMAX
+The holdout informs this selection and is not an independent final test.
+Selected model's holdout 95% interval coverage: 20.0%
+Poor coverage or systematic underprediction requires further review before use.
+Validation origins: 3; horizons: 1-20 quarters. Origins overlap.
+Holdout: 2021 Q3-2026 Q2. This holdout was inspected during development.
+Final forecast: 2026 Q3-2031 Q2. Forecasts describe retail sales, not peak demand.
+Review model_diagnostics.csv and model_failures.csv before accepting selection.
+Weather/employment models use ten-year quarterly weather averages and an
+extrapolated log employment trend, estimated separately at each origin.
+The third model adds cumulative recorded tax certifications lagged four quarters.
+This lag is a timing assumption; certifications do not measure opening or AI load.
+Pre-2013 Q3 counts are zero because the exemption program did not exist yet.
+Later counts describe a current registry snapshot, potentially missing revoked or
+expired certificates. Historic information availability cannot be reconstructed.
+Future certifications follow the origin's trailing-eight-quarter mean; scenario
+multipliers 0, 1 and 2 are illustrative, not estimated probabilities.
+The certification coefficient is predictive association, not a causal AI effect.
+Recent-period rolling results refit annually for four-quarter forecasts and are
+reported separately from the fixed-origin five-year comparison.
+Only three overlapping five-year training-validation origins were available;
+that ranking has limited precision. Do not select an AI narrative from p-values.
+Those intervals are conditional on predictor paths and estimated parameters;
+they omit predictor uncertainty, parameter uncertainty, and future regime changes.
+Other model intervals also condition on estimated parameters. Naive intervals
+use a normal annual-innovation approximation. Coverage uses just 20 holdout points.
+Log models report lognormal mean forecasts; intervals transform log quantiles.
+No causal effect of AI or data centers can be identified from these variables.
+Full-sample plots/stationarity cells are exploratory; break checks and repeated
+stationarity checks use training data. No automatic break dummy is added.
+Next deliverables: review results, sensitivity checks, paper, Quarto dashboard,
+presentation, and repository preparation. Nothing is published by this script.
+</pre></body></html>

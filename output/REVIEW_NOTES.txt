@@ -1,0 +1,34 @@
+PROVISIONAL FORECAST REVIEW
+Earlier training-validation winner: SARIMA with drift
+Final selection by recent five-year holdout RMSE: Weather employment certifications SARIMAX
+The holdout informs this selection and is not an independent final test.
+Selected model's holdout 95% interval coverage: 20.0%
+Poor coverage or systematic underprediction requires further review before use.
+Validation origins: 3; horizons: 1-20 quarters. Origins overlap.
+Holdout: 2021 Q3-2026 Q2. This holdout was inspected during development.
+Final forecast: 2026 Q3-2031 Q2. Forecasts describe retail sales, not peak demand.
+Review model_diagnostics.csv and model_failures.csv before accepting selection.
+Weather/employment models use ten-year quarterly weather averages and an
+extrapolated log employment trend, estimated separately at each origin.
+The third model adds cumulative recorded tax certifications lagged four quarters.
+This lag is a timing assumption; certifications do not measure opening or AI load.
+Pre-2013 Q3 counts are zero because the exemption program did not exist yet.
+Later counts describe a current registry snapshot, potentially missing revoked or
+expired certificates. Historic information availability cannot be reconstructed.
+Future certifications follow the origin's trailing-eight-quarter mean; scenario
+multipliers 0, 1 and 2 are illustrative, not estimated probabilities.
+The certification coefficient is predictive association, not a causal AI effect.
+Recent-period rolling results refit annually for four-quarter forecasts and are
+reported separately from the fixed-origin five-year comparison.
+Only three overlapping five-year training-validation origins were available;
+that ranking has limited precision. Do not select an AI narrative from p-values.
+Those intervals are conditional on predictor paths and estimated parameters;
+they omit predictor uncertainty, parameter uncertainty, and future regime changes.
+Other model intervals also condition on estimated parameters. Naive intervals
+use a normal annual-innovation approximation. Coverage uses just 20 holdout points.
+Log models report lognormal mean forecasts; intervals transform log quantiles.
+No causal effect of AI or data centers can be identified from these variables.
+Full-sample plots/stationarity cells are exploratory; break checks and repeated
+stationarity checks use training data. No automatic break dummy is added.
+Next deliverables: review results, sensitivity checks, paper, Quarto dashboard,
+presentation, and repository preparation. Nothing is published by this script.

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "models": 3,
+  "validation_origins": 3,
+  "validation_predictions": 180,
+  "recent_rolling_predictions": 60,
+  "scenario_predictions": 60,
+  "checks": [
+    "future dates and nested intervals",
+    "no validation outcomes beyond training",
+    "recent rolling origins precede outcomes",
+    "scenario first-year invariance under lag4",
+    "scenario counts use historical pace",
+    "all models converged"
+  ]
+}

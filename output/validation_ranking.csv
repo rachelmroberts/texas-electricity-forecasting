@@ -1,0 +1,4 @@
+model,pooled_RMSE
+SARIMA with drift,3174271.723703333
+Weather employment SARIMAX,3676165.574966865
+Weather employment certifications SARIMAX,5783977.978211984

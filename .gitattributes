@@ -1,0 +1,5 @@
+# Preserve the exact bytes of source downloads across operating systems.
+data/raw/** -text
+*.xlsx -text
+*.pdf -text
+*.png -text

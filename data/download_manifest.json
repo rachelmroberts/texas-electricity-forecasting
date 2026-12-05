@@ -1,0 +1,178 @@
+[
+  {
+    "file": "Electricity/EIA_monthly_sales_revenue.xlsx",
+    "url": "https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx",
+    "bytes": 2269132,
+    "sha256": "f50ac9dcdcb1b8656e543927e9301bbb87288b1821c1d00ffa52e0902e77e4a0",
+    "status": "downloaded",
+    "retrieved_date": "2026-10-01"
+  },
+  {
+    "file": "Electricity/EIA_source_page.html",
+    "url": "https://www.eia.gov/electricity/data/eia861m/",
+    "bytes": 79807,
+    "sha256": "06138f07fc1467a66b190497926bde3cd58395abb1092589f0edb19f923e54e2",
+    "status": "downloaded",
+    "retrieved_date": "2026-10-01"
+  },
+  {
+    "file": "Employment/BLS_Texas_part_a.txt",
+    "url": "https://download.bls.gov/pub/time.series/sm/sm.data.45a.Texas",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "Employment/BLS_Texas_part_b.txt",
+    "url": "https://download.bls.gov/pub/time.series/sm/sm.data.45b.Texas",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "Employment/BLS_Texas_part_c.txt",
+    "url": "https://download.bls.gov/pub/time.series/sm/sm.data.45c.Texas",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "Employment/BLS_series_definitions.txt",
+    "url": "https://download.bls.gov/pub/time.series/sm/sm.series",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "Employment/BLS_industry_codes.txt",
+    "url": "https://download.bls.gov/pub/time.series/sm/sm.industry",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "Employment/BLS_data_type_codes.txt",
+    "url": "https://download.bls.gov/pub/time.series/sm/sm.data_type",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "Employment/BLS_seasonal_codes.txt",
+    "url": "https://download.bls.gov/pub/time.series/sm/sm.seasonal",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "Data_Centers/Texas_qualifying_data_centers.html",
+    "url": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
+    "bytes": 182727,
+    "sha256": "195854b13500eb2be6cbaeef43b4be7f81776180732d2db617326f2cf091e1a9",
+    "status": "downloaded",
+    "retrieved_date": "2026-10-01"
+  },
+  {
+    "file": "Data_Centers/ERCOT_large_load_update_April_2026.pdf",
+    "url": "https://www.ercot.com/files/docs/2026/04/01/ERCOT_LargeLoad_Update_April2026_B-C_-Hearing.pdf",
+    "bytes": 580435,
+    "sha256": "15ac8d6a3a8b99a1011c8be2e6254ccbdc66656745a787cc946f2b7c1382aa5d",
+    "status": "downloaded",
+    "retrieved_date": "2026-10-01"
+  },
+  {
+    "file": "Data_Centers/ERCOT_2025_load_forecast_report.pdf",
+    "url": "https://www.ercot.com/files/docs/2025/04/08/ERCOT-2025-Long-Term-Load-Forecast-Report.pdf",
+    "bytes": 988062,
+    "sha256": "61f51a96c0f418cda399355e78885428b1c6b4a28a65a36d5cced5af3eb3dc33",
+    "status": "downloaded",
+    "retrieved_date": "2026-10-01"
+  },
+  {
+    "file": "Data_Centers/ERCOT_forecast_source_page.html",
+    "url": "https://www.ercot.com/gridinfo/load/forecast/index.html",
+    "bytes": 103093,
+    "sha256": "00efa65b7a90198321f667d8388fefe3aced757d0a368c45b8071d2cf517947d",
+    "status": "downloaded",
+    "retrieved_date": "2026-10-01"
+  },
+  {
+    "file": "Weather/NOAA_state_cooling_degree_days.txt",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-cddcst-v1.0.0-20260904",
+    "bytes": 812028,
+    "sha256": "267b33c5e30dd5494493a7e612576e3f3c003f8d9729000287b59918ab36fada",
+    "status": "downloaded",
+    "retrieved_date": "2026-10-01"
+  },
+  {
+    "file": "Weather/NOAA_state_heating_degree_days.txt",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-hddcst-v1.0.0-20260904",
+    "bytes": 812028,
+    "sha256": "610878c06eb318389be147a09cac0337028616fa386e287f3d0245f84746bd0f",
+    "status": "downloaded",
+    "retrieved_date": "2026-10-01"
+  },
+  {
+    "file": "Weather/NOAA_state_mean_temperature.txt",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-tmpcst-v1.0.0-20260904",
+    "bytes": 1255380,
+    "sha256": "eba0699e448cb01a531462dbdb81a46015b44ae05d473b4e6124c5a5d6c50d28",
+    "status": "downloaded",
+    "retrieved_date": "2026-10-01"
+  },
+  {
+    "file": "Weather/NOAA_format_documentation.txt",
+    "url": "https://www.ncei.noaa.gov/pub/data/cirs/climdiv/state-readme.txt",
+    "bytes": 18069,
+    "sha256": "b77187cdddfa6ef87c5a5c8eeee2321cbda85e03c0aa6318e547c05236428416",
+    "status": "downloaded",
+    "retrieved_date": "2026-10-01"
+  },
+  {
+    "file": "Electricity/EIA_historical_sales_revenue_1990_2009.xlsx",
+    "url": "https://www.eia.gov/electricity/data/eia861m/archive/xls/HS861M%201990-2009.xlsx",
+    "bytes": 2650368,
+    "sha256": "f051468ed500f3d086b16f97e7f2ae70fed39508251b21ef56fbc0e9829ab201",
+    "retrieved_date": "2026-10-01",
+    "status": "downloaded",
+    "request": null
+  },
+  {
+    "file": "Employment/BLS_Texas_total_nonfarm_NSA_2001_2010.json",
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+    "bytes": 10650,
+    "sha256": "79120a6f17093795e5b43c68a1220b21dd7bb481aa291fbecd116e26f82afd8d",
+    "retrieved_date": "2026-10-01",
+    "status": "downloaded",
+    "request": {
+      "seriesid": [
+        "SMU48000000000000001"
+      ],
+      "startyear": "2001",
+      "endyear": "2010"
+    }
+  },
+  {
+    "file": "Employment/BLS_Texas_total_nonfarm_NSA_2011_2020.json",
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+    "bytes": 10712,
+    "sha256": "a4e3a5cfac6acce2b5789fb895d7da8177e3f0ea0ea50f9f7a63f28c44ce174a",
+    "retrieved_date": "2026-10-01",
+    "status": "downloaded",
+    "request": {
+      "seriesid": [
+        "SMU48000000000000001"
+      ],
+      "startyear": "2011",
+      "endyear": "2020"
+    }
+  },
+  {
+    "file": "Employment/BLS_Texas_total_nonfarm_NSA_2021_2026.json",
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+    "bytes": 6167,
+    "sha256": "4aeb651071cb30edc025f88e241debba88155710e9f0b278244daa58801cdd9c",
+    "retrieved_date": "2026-10-01",
+    "status": "downloaded",
+    "request": {
+      "seriesid": [
+        "SMU48000000000000001"
+      ],
+      "startyear": "2021",
+      "endyear": "2026"
+    }
+  }
+]

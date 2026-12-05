@@ -1,0 +1,14 @@
+project:
+  type: default
+  render:
+    - index.qmd
+format:
+  dashboard:
+    theme: default
+    mainfont: "Times New Roman, Times, serif"
+    scrolling: true
+    embed-resources: true
+    css: styles.css
+    include-after-body: charts.html
+execute:
+  enabled: false

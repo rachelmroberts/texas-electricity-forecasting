@@ -1,0 +1,24 @@
+                                 SARIMAX Results                                 
+=================================================================================
+Dep. Variable:           total_sales_mwh   No. Observations:                   82
+Model:             SARIMAX(0, 1, [1], 4)   Log Likelihood                 165.196
+Date:                   Fri, 04 Dec 2026   AIC                           -324.391
+Time:                           17:58:24   BIC                           -317.321
+Sample:                       01-01-2001   HQIC                          -321.561
+                            - 04-01-2021                                         
+Covariance Type:                     opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+intercept      0.0166      0.001     29.444      0.000       0.016       0.018
+ma.S.L4       -0.9516      0.206     -4.622      0.000      -1.355      -0.548
+sigma2         0.0008      0.000      3.547      0.000       0.000       0.001
+===================================================================================
+Ljung-Box (L1) (Q):                   2.14   Jarque-Bera (JB):                 2.77
+Prob(Q):                              0.14   Prob(JB):                         0.25
+Heteroskedasticity (H):               0.92   Skew:                             0.22
+Prob(H) (two-sided):                  0.82   Kurtosis:                         2.19
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).

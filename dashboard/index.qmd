@@ -1,0 +1,115 @@
+---
+title: "Forecasting Texas Electricity Consumption"
+author: "Rachel Roberts | ECON 5371 | Fall 2026"
+---
+
+# Data
+
+## Row {.flow}
+
+::: {.card title="The research question"}
+Can recorded data center tax certifications improve five-year forecasts of Texas retail electricity consumption beyond seasonality, weather, and employment?
+
+<div class="metrics"><div class="metric"><strong>102 quarters</strong><span>2001 Q1–2026 Q2</span></div><div class="metric"><strong>Model 3</strong><span>Selected for the final forecast</span></div><div class="metric"><strong>25.3%</strong><span>Lower recent five-year RMSE than Model 2</span></div></div>
+
+Retail sales measure energy consumption in MWh, rather than peak demand. Certifications represent recorded development activity; they do not measure operating facilities or AI electricity use.
+:::
+
+## Row {.flow}
+
+::: {.card title="Raw and transformed electricity series"}
+<div class="chart-controls"><label for="series-choice">Show series</label><select id="series-choice"><option value="total_sales_mwh">Retail consumption (million MWh)</option><option value="ln_sales">Natural log of consumption</option><option value="d4_ln_sales">Seasonal log difference</option><option value="cumulative_certified_projects">Cumulative recorded certifications</option></select></div>
+<div id="series-chart" class="interactive-chart"></div>
+
+Hover over a chart to inspect a quarter. Seasonal log differences compare each quarter with the same quarter one year earlier; multiply by 100 for an approximate annual percentage change. The first four differences are unavailable.
+
+Monthly sales and degree days were summed within each quarter; employment and temperature were averaged. Only complete quarters were retained. Pre-2013 Q3 certification counts are program-related zeros, not evidence that Texas had no data centers.
+:::
+
+# Model comparison
+
+## Row {.flow}
+
+::: {.card title="Why Model 3 was selected"}
+Model 1 uses past consumption. Model 2 adds weather and employment. **Model 3 adds cumulative certifications lagged four quarters.** All share SARIMA(0,0,0)(0,1,1,4) errors with drift and use log consumption.
+
+Model 3 has the lowest recent five-year holdout RMSE: **7.869 million MWh**, versus 10.534 for Model 2 and 11.266 for Model 1. The five-year horizon matches the final forecasting task. It also has the lowest annually updated four-quarter RMSE, improving on Model 2 by 35.6%.
+
+<div class="dashboard-note caution">Model 1 won the earlier validation comparison. Only three overlapping validation origins were available. The recent holdout informed model selection and was inspected during development, so it is not an independent final test. The annually updated exercise covers the same recent years and a different horizon.</div>
+:::
+
+## Row {.flow}
+
+::: {.card title="Compare forecast accuracy"}
+<div class="chart-controls"><label for="evaluation-choice">Evaluation</label><select id="evaluation-choice"><option value="holdout">Fixed-origin five-year holdout</option><option value="rolling">Annually updated four-quarter forecasts</option><option value="validation">Earlier training validation</option></select></div>
+<div id="comparison-chart" class="interactive-chart"></div>
+<p id="evaluation-note"></p>
+
+Lower RMSE indicates more accurate point forecasts. These exercises use different forecast horizons and information sets; compare models within an exercise.
+:::
+
+## Row {.flow}
+
+::: {.card title="Five-year holdout: 2021 Q3–2026 Q2"}
+<div class="table-wrap"><table><thead><tr><th scope="col">Model</th><th scope="col">MAE (million MWh)</th><th scope="col">RMSE (million MWh)</th><th scope="col">Mean error (million MWh)</th><th scope="col">95% coverage</th></tr></thead><tbody><tr><td>Model 1</td><td>10.389</td><td>11.266</td><td>10.389</td><td>10%</td></tr><tr><td>Model 2</td><td>9.537</td><td>10.534</td><td>9.488</td><td>10%</td></tr><tr><td>Model 3</td><td>7.013</td><td>7.869</td><td>6.943</td><td>20%</td></tr></tbody></table></div>
+
+Each model was fitted through 2021 Q2 and forecast 20 quarters. Positive mean error (actual minus forecast) indicates underprediction. Model 3 reduced the average shortfall but did not eliminate it.
+:::
+
+# Forecasts
+
+## Row {.flow}
+
+::: {.card title="Model 3: the next five years"}
+Model 3 was refitted on all 102 quarters through 2026 Q2 to forecast **2026 Q3–2031 Q2**. Its central scenario continues the recent certification pace.
+
+<div class="chart-controls"><label for="scenario-choice">Certification path</label><select id="scenario-choice"><option value="Recent certification pace">Recent pace (central forecast)</option><option value="No new certifications">No new certifications</option><option value="Twice recent certification pace">Twice the recent pace</option><option value="all">Compare all three paths</option></select><label><input type="checkbox" id="show-interval" checked> Show conditional 95% interval</label></div>
+<div id="forecast-chart" class="interactive-chart"></div>
+<p id="scenario-note"></p>
+
+<div class="dashboard-note caution"><strong>Point forecasts improved; uncertainty ranges remain unreliable.</strong> Model 3's nominal 95% intervals covered only 4 of 20 recent holdout observations (20%). Displayed intervals condition on assumed predictor paths and estimated parameters; they omit predictor uncertainty, parameter uncertainty, and unexpected future breaks.</div>
+:::
+
+## Row {.flow}
+
+::: {.card title="What the scenarios assume"}
+- Weather repeats quarterly averages from the preceding ten years.
+- Employment follows an estimated log trend and quarterly pattern.
+- Recent certification pace is the trailing-eight-quarter average of new certifications. The other paths use zero or twice this pace.
+- Cumulative counts are lagged four quarters. The first forecast year therefore uses already observed counts; the four-quarter lag is an assumption about timing.
+
+No new certifications retains the existing cumulative count; it does not mean facilities close. Scenario probabilities have not been estimated. Higher certification forecasts describe a predictive association, not a causal effect of AI or data centers.
+:::
+
+# Diagnostics & sources
+
+## Row {.flow}
+
+::: {.card title="Residual checks on the training sample"}
+<div class="table-wrap"><table><thead><tr><th scope="col">Training fit</th><th scope="col">Converged</th><th scope="col">Ljung–Box p (lag 8)</th><th scope="col">Ljung–Box p (lag 12)</th><th scope="col">Jarque–Bera p</th></tr></thead><tbody><tr><td>Model 1</td><td>True</td><td>0.497</td><td>0.748</td><td>0.250</td></tr><tr><td>Model 2</td><td>True</td><td>0.145</td><td>0.204</td><td>0.190</td></tr><tr><td>Model 3</td><td>True</td><td>0.136</td><td>0.258</td><td>0.519</td></tr></tbody></table></div>
+
+At the 5% level, these tests did not reject absence of autocorrelation at lags 8 and 12 or residual normality. Passing these checks does not establish future forecast accuracy or reliable prediction intervals. All three training fits converged.
+:::
+
+## Row {.flow}
+
+::: {.card title="Selected Model 3 parameters: full sample"}
+<div class="table-wrap"><table><thead><tr><th scope="col">Full-sample Model 3 parameter</th><th scope="col">Estimate</th><th scope="col">Standard error</th></tr></thead><tbody><tr><td>Drift / intercept</td><td>0.00876</td><td>0.00135</td></tr><tr><td>Cooling degree days</td><td>0.13096</td><td>0.01549</td></tr><tr><td>Heating degree days</td><td>0.07694</td><td>0.00790</td></tr><tr><td>Log employment</td><td>0.06467</td><td>0.00886</td></tr><tr><td>Certifications, lagged four quarters</td><td>0.02185</td><td>0.00516</td></tr><tr><td>Seasonal MA (lag 4)</td><td>-0.54043</td><td>0.10917</td></tr><tr><td>Innovation variance</td><td>0.00033</td><td>0.00005</td></tr></tbody></table></div>
+
+Predictors were centered and standardized within each estimation sample. Their estimates refer to a one-standard-deviation change in the predictor, in log consumption units; the certification coefficient is not an effect per facility. Cooling and heating degree days were initially divided by 1,000 and certifications by 100 before standardization. The intercept is the seasonal-difference drift term.
+
+The full-sample lag-one Ljung–Box p-value was about 0.06. This uses a different sample and lag from the training table above.
+:::
+
+## Row {.flow}
+
+::: {.card title="Data sources and limitations"}
+- [EIA: retail electricity sales](https://www.eia.gov/electricity/data/eia861m/) — monthly Texas sales, MWh.
+- [BLS: State and Area Employment](https://www.bls.gov/sae/) — Texas total nonfarm employment, not seasonally adjusted, series SMU48000000000000001, thousands.
+- [NOAA: Climate at a Glance](https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/) — Texas statewide heating and cooling degree days and temperature.
+- [Texas Comptroller: data center registry](https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php) — supplied certification records; four documented duplicate pairs merged, retaining 172 projects, of which 146 were certified by 2026 Q2.
+
+The current registry snapshot may differ from information available at historical forecast dates. Facility capacity, opening dates, and measured data center electricity use are unavailable. Results do not identify a causal AI effect.
+
+<p class="source-note">Charts and tables read the saved project outputs. No models are fitted in the browser. Analysis sample ends in 2026 Q2. AI assisted with code, formatting, and review; results were checked against saved outputs.</p>
+:::
