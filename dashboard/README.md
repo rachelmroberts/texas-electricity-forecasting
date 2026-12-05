@@ -24,6 +24,8 @@ styles, and scripts, so it can be opened locally or hosted on GitHub Pages.
 The assignment requires a publicly accessible GitHub Pages URL linked from the
 root README. Once the repository is connected, publish the rendered dashboard
 using that repository's Pages setup and add its actual URL to the root README.
-Local rendering alone does not satisfy the deployment requirement.
+Live dashboard: https://rachelmroberts.github.io/texas-electricity-forecasting/
+The repository publishes `docs/index.html` from `main`; copy the rendered dashboard
+there after each update. The site is deployed and was verified publicly.
 
 Do not upload private course documents or course slides with the public dashboard.

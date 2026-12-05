@@ -9,7 +9,7 @@ retail electricity consumption beyond seasonality, weather, and employment?
 - [Final paper](paper/Texas_Electricity_Forecasting.pdf)
 - [Presentation](paper/Presentation.pdf)
 
-The dashboard URL is the intended publishing destination; deployment is pending.
+The dashboard is publicly deployed through GitHub Pages.
 
 ## Main findings
 
